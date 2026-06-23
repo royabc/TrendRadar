@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项应用</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 待办事项</h1>
+            <div class="stats">
+                <span id="totalTasks">总任务：0</span>
+                <span id="completedTasks">已完成：0</span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="view-toggle">
+                <button id="quadrantView" class="active">四象限视图</button>
+                <button id="listView">列表视图</button>
+            </div>
+            <button id="clearAll" class="danger-btn">清空所有</button>
+        </div>
+
+        <!-- 添加任务表单 -->
+        <div class="add-task-form">
+            <input type="text" id="taskInput" placeholder="输入新任务...">
+            <select id="urgency">
+                <option value="urgent">紧急</option>
+                <option value="notUrgent">不紧急</option>
+            </select>
+            <select id="importance">
+                <option value="important">重要</option>
+                <option value="notImportant">不重要</option>
+            </select>
+            <button id="addTask">添加</button>
+        </div>
+
+        <!-- 四象限视图 -->
+        <div id="quadrantViewContainer" class="view-container active">
+            <div class="quadrants">
+                <div class="quadrant q1">
+                    <h3>🔴 重要且紧急</h3>
+                    <div class="task-list" data-quadrant="q1"></div>
+                </div>
+                <div class="quadrant q2">
+                    <h3>🔵 重要不紧急</h3>
+                    <div class="task-list" data-quadrant="q2"></div>
+                </div>
+                <div class="quadrant q3">
+                    <h3>🟡 不重要紧急</h3>
+                    <div class="task-list" data-quadrant="q3"></div>
+                </div>
+                <div class="quadrant q4">
+                    <h3>🟢 不重要不紧急</h3>
+                    <div class="task-list" data-quadrant="q4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 列表视图 -->
+        <div id="listViewContainer" class="view-container">
+            <div class="task-list" id="fullList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
